@@ -1,0 +1,343 @@
+#space{
+  margin:0;position:fixed;inset:0;width:100%;max-width:none;height:100vh;height:100dvh;max-height:none;
+  color-scheme:dark;--ease:cubic-bezier(.16,1,.3,1);--quiet:cubic-bezier(.2,0,0,1)
+}
+#space::backdrop{background:#08090b}
+#space button:disabled{opacity:.45;cursor:default}
+#space img{display:block;max-width:100%}
+#space svg{fill:none;stroke:currentColor;stroke-width:1.8;transition:transform .32s var(--ease)}
+#space svg use[href="#play"]{stroke:none}
+#space .flip{rotate:180deg}
+#space .defs{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#space time,#space .digits,#space .edition{font-variant-numeric:tabular-nums}
+#space .external,#space .edition{display:flex;align-items:center}
+#space .external{width:fit-content;min-height:44px;gap:.32em;font-weight:516;letter-spacing:-.025em}
+#space .external svg{width:1.15em;height:1.15em}
+#space .edition{gap:12px;font-size:clamp(16px,1.34vw,24px);font-weight:550;letter-spacing:-.028em;text-shadow:0 1px 12px #0506086b}
+#space .edition i{height:1px;width:clamp(23px,2.6vw,70px);background:currentColor;opacity:.78}
+#space .menu button{justify-content:flex-start}
+#space .share-note{position:absolute;inset:max(80px,13svh) var(--east) auto auto;background:#0b0d11f5;padding:1rem;display:flex;align-items:center;gap:1em;z-index:5;max-width:92vw}
+#space .share-note input{min-width:0;width:26em;color:#fff;background:#22262c;border:1px solid #fff7;padding:.5em}
+#space .share-note button{min-height:44px;min-width:44px}
+@keyframes appear{from{opacity:0}to{opacity:1}}
+/* Camera deck. The full-height canvas is the only region that captures touch. */
+#space {
+  --rim:clamp(20px,3.4vw,76px);--west:max(var(--rim),env(safe-area-inset-left));--east:max(var(--rim),env(safe-area-inset-right));
+  --north:max(clamp(18px,3.7svh,60px),env(safe-area-inset-top));--south:max(clamp(20px,4.1svh,65px),env(safe-area-inset-bottom));
+  --ice:#fffdf5;--mist:#f8f7f3ce;overflow:hidden;isolation:isolate;color:var(--ice);background:#0c0e13;
+  font-size:clamp(15px,1.14vw,21px);letter-spacing:-.025em;text-shadow:0 1px 10px #05051696;
+  user-select:none;-webkit-user-select:none
+}
+#space[open] {display:block;animation:appear .3s var(--ease)}
+#space button,#space a {text-shadow:inherit}
+#space svg {stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+#trackStage,#arrival,#arrival img,#arrival video,#shade,#track {position:absolute;inset:0;width:100%;height:100%}
+#trackStage {background:#0c0e13;contain:layout paint}
+#track {display:block;touch-action:none;cursor:grab;outline-offset:-3px}
+#track:active {cursor:grabbing}
+#space:not([data-state=live]) #track {pointer-events:none}
+#arrival {background:#14161a;pointer-events:none;opacity:1}
+#arrival img,#arrival video {object-fit:cover}
+#flight:not(.exposed) {opacity:0}
+#space[data-state=live] #arrival {opacity:0;transition:opacity .18s var(--quiet)}
+#shade {
+  background:linear-gradient(180deg,#03050ada 0,rgba(4,6,11,.54) 11%,transparent 28%),
+             linear-gradient(0deg,#05060dee 0,rgba(4,6,11,.63) 14%,transparent 35%);
+  pointer-events:none
+}
+#space[data-state=load] #shade,#space[data-state=error] #shade {
+  background:linear-gradient(180deg,#05060ce8,transparent 32%),linear-gradient(0deg,#03040afc,rgba(4,6,12,.63) 16%,transparent 41%)
+}
+#space .spaceHeader,#shade,#replayBar {transition:opacity .25s var(--quiet)}
+#space.clean :is(.spaceHeader,#shade,#replayBar) {opacity:0;pointer-events:none;visibility:hidden;transition:opacity .25s var(--quiet),visibility 0s .25s}
+#space.clean .spaceHeader>* {pointer-events:none}
+.spaceHeader {position:absolute;inset:var(--north) var(--east) auto var(--west);display:grid;align-items:start;grid-template-columns:1fr auto 1fr;pointer-events:none;z-index:3}
+.spaceHeader>* {pointer-events:auto}
+#spaceBrand,#driverBox {justify-self:start;grid-area:1/1}
+#spaceBrand {margin-block:11px 0}
+#cameraBank {display:flex;grid-area:1/2;align-items:flex-start;gap:clamp(12px,1.12vw,25px)}
+#cameraBank button {display:grid;gap:9px;width:clamp(76px,min(7.65vw,12.8vh),162px);font-size:.92em;line-height:1.1;letter-spacing:-.018em;font-weight:500;min-height:44px;align-items:center;color:var(--mist)}
+#cameraBank img {width:100%;aspect-ratio:2.05;object-fit:cover;opacity:.66;transition:opacity .2s,outline-color .2s;outline:1.5px solid transparent;outline-offset:3px}
+#cameraBank button[aria-pressed=true] {color:#fff}
+#cameraBank button[aria-pressed=true] img {outline-color:var(--ice);opacity:1}
+#cameraBank button:focus-visible {outline-offset:7px}
+#cameraBank button:hover img,#cameraBank button:focus-visible img {opacity:1}
+#space .exitGroup {display:flex;align-items:center;justify-self:end;gap:clamp(16px,2vw,45px);grid-area:1/3}
+#space .rim {display:grid;place-items:center;border:1px solid #ffffff85;border-radius:50%;width:46px;height:46px;flex-shrink:0;font-size:23px}
+#space .rim:hover,#space .rim:focus-visible {background:#080a1066}
+#studio {font-weight:400;white-space:nowrap;font-size:.95em;letter-spacing:-.023em}
+#space:not([data-state=live]) #studio {display:none}
+#space .chooser {position:relative}
+#driverButton {display:flex;align-items:center;gap:11px;text-align:left;min-height:46px}
+#driverButton img {width:clamp(58px,5.25vw,104px);aspect-ratio:1.68;object-fit:contain;filter:drop-shadow(0 2px 4px #0005)}
+#driverButton span {display:grid;gap:2px}
+#driverButton b {font-size:1.12em;font-weight:500;letter-spacing:-.032em;white-space:nowrap}
+#driverButton small {font-size:.83em;letter-spacing:-.015em;color:var(--mist)}
+#driverButton svg {width:1.13em;height:1.13em}
+#driverButton:hover svg {translate:0 2px}
+#space .menu {position:absolute;left:0;z-index:4;display:grid;min-width:245px;background:#0b0d11f7;box-shadow:0 4px 24px #08090c38;border:1px solid #ffffff35;padding:6px 0;max-height:min(49dvh,460px);overflow-y:auto;overscroll-behavior:contain}
+#people {top:calc(100% + 12px)}
+#space .menu button {display:flex;gap:15px;align-items:center;min-height:46px;text-align:left;padding:7px 18px;white-space:nowrap;font-size:.96em;color:#dbdce0;outline-offset:-2px}
+#space .menu button:is(:hover,:focus-visible,[aria-pressed=true]) {color:white;background:#ffffff17}
+#people img {width:60px;height:36px;object-fit:contain}
+#people button {min-height:61px}
+#space .menu button[aria-pressed=true]::after {content:"";margin-left:auto;border-radius:50%;background:currentColor;width:5px;height:5px;flex:none}
+#landmarks {bottom:calc(100% + 8px)}
+#chapterBox:has(#sceneChoice[aria-expanded=true])+#touchHint {visibility:hidden}
+#space:has(.menu:not([hidden])) #subtitles {visibility:hidden}
+#landmarks button time {color:#b6b8bb;letter-spacing:0}
+#landmarks button span {min-width:9.5em}
+#landing {position:absolute;inset:auto var(--east) max(var(--south),5svh) var(--west);display:flex;align-items:flex-end;justify-content:space-between;gap:20px;pointer-events:none}
+#landing .strap {display:grid;gap:12px}
+#arrivalTitle {font-size:clamp(52px,min(6.6vw,10.4svh),140px);letter-spacing:-.065em;line-height:.96;font-weight:600}
+#loadPrompt {color:var(--mist);font-size:clamp(15px,1.3vw,22px);max-width:45ch;text-wrap:pretty}
+#progressLine {width:min(31vw,540px);padding-bottom:5px}
+#progressLine>div:first-child {display:flex;align-items:baseline;justify-content:space-between;gap:.75em;margin-bottom:12px}
+#loaded {background:#ffffff40;height:2px}
+#loaded i {display:block;width:100%;height:100%;background:var(--ice);transform:scaleX(0);transform-origin:0 50%;transition:transform .32s var(--quiet)}
+#space[data-state=error] #arrivalTitle {font-size:clamp(32px,5vw,76px)}
+#space[data-state=error] #cameraBank {visibility:hidden}
+#recover {display:flex;align-items:center;gap:25px;pointer-events:auto}
+#recover button {white-space:nowrap}
+#replayBar {position:absolute;inset:auto var(--east) var(--south) var(--west);animation:appear .24s var(--quiet)}
+.readouts,.utility,.lensKeys,.utility button,.lensKeys button,#sceneChoice {display:flex;align-items:center}
+.readouts {justify-content:space-between;gap:12px}
+#sceneChoice {gap:.3em;min-height:44px;text-align:left;font-weight:500;font-size:clamp(23px,2.05vw,42px);letter-spacing:-.045em;line-height:1.04}
+#sceneChoice svg {width:.79em;height:.79em}
+#sceneChoice[aria-expanded=true] svg {rotate:0deg;transform:none}
+#touchHint {position:absolute;left:50%;translate:-50% 0;font-size:.94em;font-weight:400;white-space:nowrap;letter-spacing:-.017em;color:var(--mist);pointer-events:none}
+.lensKeys {margin-right:-10px;gap:3px}
+.lensKeys button,.utility button {justify-content:center;min-width:44px;min-height:44px}
+.lensKeys svg,.utility svg {width:1.36em;height:1.36em}
+#space .travel {height:37px;position:relative;display:grid;align-items:center;--filled:0%;margin-block:0 3px}
+#seek3d {position:absolute;inset:50% 0 auto;translate:0 -50%;margin:0;width:100%;height:100%;opacity:0;cursor:pointer;touch-action:none}
+#progress3d {position:relative;width:100%;height:3px;background:#ffffff55;pointer-events:none}
+#progress3d i {display:block;position:absolute;background:var(--ice);height:100%;width:var(--filled)}
+#progress3d b {position:absolute;left:var(--filled);top:50%;width:12px;aspect-ratio:1;background:var(--ice);border-radius:50%;translate:-50% -50%;box-shadow:0 0 6px #15151950;transition:transform .14s}
+.travel:has(:focus-visible) #progress3d {outline:2px solid #ffc088;outline-offset:6px}
+.travel:is(:hover,:focus-within) #progress3d b {transform:scale(1.25)}
+#tics i {position:absolute;width:2px;top:-2px;height:7px;background:#08090bd1}
+#seekTip {position:absolute;bottom:100%;background:#0b0c10ee;padding:9px 13px;pointer-events:none;white-space:nowrap;font-size:14px}
+.utility {gap:clamp(5px,.7vw,16px);font-weight:500;font-variant-numeric:tabular-nums}
+#roll3d {border-radius:50%;width:clamp(44px,3.45vw,62px);aspect-ratio:1;background:var(--ice);color:#0d0e11;flex:none}
+#roll3d svg {width:47%;height:47%}
+#roll3d use[href="#play"] {transform:translateX(1px)}
+#time3d {margin-inline:.48em .72em;letter-spacing:.006em;min-width:4.12em}
+#toFilm {margin-left:auto;gap:10px;font-size:1em;letter-spacing:-.027em;white-space:nowrap}
+#toFilm svg {width:1.18em;height:1.18em}
+#toFilm:hover svg {transform:translateX(3px)}
+#text3d {font-size:.89em;color:#dedee1}
+#text3d[aria-pressed=true] {color:#fff;text-decoration:underline;text-underline-offset:6px}
+#unclean {position:absolute;right:var(--east);bottom:var(--south);opacity:.25;background:#11151c66}
+#unclean:focus-visible,#unclean:hover {opacity:1}
+#subtitles {position:absolute;bottom:calc(var(--south) + 153px);left:50%;translate:-50% 0;text-align:center;font-size:clamp(16px,1.62vw,34px);line-height:1.32;width:max-content;max-width:88%;padding:.16em .46em;background:#05060ad6;color:white;white-space:pre-line;pointer-events:none}
+#space.clean #subtitles {bottom:10%}
+@media(hover:hover) {
+  #space :is(.utility,.lensKeys) button:hover,#studio:hover,#driverButton:hover {opacity:.78}
+}
+@media (max-width:950px) {
+  #space {--rim:2.65vw;font-size:14px}
+  #cameraBank {gap:11px}
+  #cameraBank button {width:68px}
+  #driverButton {gap:7px}
+  #driverButton b {font-size:15px}
+  #driverButton small {font-size:12px}
+  #driverButton img {width:50px}
+  #space .exitGroup {gap:16px}
+  #space .rim {width:44px;height:44px}
+  #progressLine {width:35vw}
+}
+@media (max-width:810px) and (min-height:531px), (max-width:595px) and (orientation:portrait) {
+  #space {--rim:5vw;--north:max(14px,env(safe-area-inset-top));--south:max(16px,env(safe-area-inset-bottom))}
+  .spaceHeader {grid-template-columns:1fr auto;gap:clamp(16px,3svh,28px) 0}
+  #space .exitGroup {grid-area:1/2;gap:14px}
+  #spaceBrand {margin-top:13px}
+  #cameraBank {grid-area:2/1/3/-1;justify-self:center;gap:clamp(10px,3.5vw,18px)}
+  #cameraBank button {width:clamp(60px,19.4vw,99px);font-size:14px;gap:8px}
+  #space .rim {width:42px;height:42px}
+  #sceneChoice {font-size:clamp(19px,4.9vw,24px)}
+  #space .menu {max-height:48dvh}
+  #space #landing {align-items:flex-start;flex-direction:column;gap:25px;bottom:max(var(--south),4.75svh)}
+  #landing .strap {gap:10px}
+  #arrivalTitle {font-size:clamp(43px,11.8vw,73px)}
+  #loadPrompt {font-size:clamp(14px,3.62vw,17px)}
+  #progressLine {width:100%;padding-bottom:0}
+  #space .travel {height:32px;margin-block:0 3px}
+  .utility {gap:.15vw}
+  #touchHint {top:-24px;left:0;translate:0 0;font-size:13px}
+  #subtitles {bottom:calc(var(--south) + 161px);font-size:16px}
+  #shade {background:linear-gradient(180deg,#03050ad9,#03050a66 17%,transparent 32%),linear-gradient(0deg,#05060dfe,#05060d8c 17%,transparent 36%)}
+}
+@media(min-width:596px) and (max-width:810px) and (min-height:531px) {
+  #space #landing {gap:19px}
+  #progressLine {width:min(100%,450px)}
+}
+@media (max-width:595px) and (orientation:portrait) {
+  #space #driverButton b {font-size:clamp(13px,3.85vw,16px)}
+  #driverButton small {font-size:11px}
+  #driverButton img {width:13vw}
+  #driverButton svg {font-size:12px}
+  #studio {font-size:12px;gap:4px}
+  #space .exitGroup {gap:11px}
+  #time3d {font-size:13px;margin:0 .48em}
+  .lensKeys {gap:0;margin-right:-8px}
+  #space .utility {gap:0}
+  #space #toFilm {font-size:13.5px;gap:4px}
+  #space #roll3d {width:43px}
+  #spaceBrand {font-size:15px}
+}
+@media (max-width:410px) and (orientation:portrait) {
+  #space .utility button {min-width:40px}
+  #space #toFilm {font-size:13px}
+  #space #time3d {font-size:12px;margin-inline:.42em}
+  #space .exitGroup {gap:4px}
+  #space #leave {border:0;margin-right:-9px}
+  #cameraBank button {font-size:13px}
+  #sceneChoice {font-size:18px}
+  .lensKeys button {min-width:40px}
+}
+@media (max-width:362px) and (orientation:portrait) {
+  #driverButton img {display:none}
+  #time3d {width:3.2em;min-width:3.2em}
+  #space #toFilm {font-size:12px}
+  #space #toFilm svg {display:none}
+  #space #roll3d {width:40px}
+  #space .utility button {min-width:35px}
+  .lensKeys button {min-width:36px}
+  #space .spaceHeader {row-gap:12px}
+  #cameraBank button {width:18.9vw}
+}
+@media (orientation:portrait) and (max-height:675px) {
+  #space {--north:max(9px,env(safe-area-inset-top));--south:max(8px,env(safe-area-inset-bottom))}
+  #space #landing {gap:16px;bottom:max(var(--south),3.6svh)}
+  #arrivalTitle {font-size:40px}
+  #touchHint {top:-14px}
+  #space .travel {margin-block:0;height:29px}
+  #shade,#space[data-state=load] #shade {background:linear-gradient(#03050ad9,#03050a75 19%,transparent 33%),linear-gradient(0deg,#05060dfc,#05060d98 19%,transparent 37%)}
+}
+@media (orientation:landscape) and (max-height:640px) {
+  #space {--north:max(9px,env(safe-area-inset-top));--south:max(10px,env(safe-area-inset-bottom));--rim:3vw;font-size:14px}
+  #cameraBank button {width:clamp(59px,8.4vw,86px)}
+  #progressLine {width:37vw}
+  #arrivalTitle {font-size:clamp(37px,8.6svh,62px)}
+  #landing .strap {gap:5px}
+  #loadPrompt {font-size:14px}
+  #space #driverButton {gap:6px}
+  #space #sceneChoice {font-size:20px}
+  #space .travel {margin-block:0;height:27px}
+  #space .utility {gap:2px}
+  #roll3d {width:44px}
+  #space .menu {max-height:50dvh}
+  #subtitles {bottom:calc(var(--south) + 125px)}
+}
+@media (orientation:landscape) and (max-height:530px) {
+  #space {--north:max(5px,env(safe-area-inset-top));--south:max(7px,env(safe-area-inset-bottom));--rim:3vw;font-size:13px}
+  #space #leave {border:0;margin-right:-7px}
+  #driverButton img {width:48px}
+  #driverButton b {font-size:14px}
+  #driverButton small {font-size:11.5px}
+  #cameraBank {gap:17px;align-items:center}
+  #cameraBank button {width:auto;min-width:44px;position:relative;gap:0;font-size:14px}
+  #cameraBank button[aria-pressed=true] span {text-decoration:underline;text-underline-offset:6px}
+  #cameraBank button img {display:none}
+  #space .exitGroup {gap:12px}
+  #space #sceneChoice {font-size:18px}
+  #touchHint {font-size:12px}
+  #space .travel {margin-block:0;height:25px}
+  #seek3d {height:100%}
+  #space .utility button {min-height:39px}
+  #space .utility #roll3d {min-width:37px;width:37px;min-height:37px}
+  #space #landing {bottom:max(18px,var(--south))}
+  #subtitles {bottom:calc(var(--south) + 110px);font-size:14px}
+  #shade {background:linear-gradient(180deg,#03050ade,transparent 33%),linear-gradient(0deg,#05060df2,#05060d87 19%,transparent 40%)}
+}
+@media (orientation:landscape) and (max-height:530px) and (max-width:735px) {
+  #cameraBank {gap:9px}
+  #cameraBank button {font-size:13px}
+  #driverButton img,#driverButton small {display:none}
+  #space .exitGroup {gap:4px}
+  #space #driverButton b {font-size:13px}
+  #space .menu {max-height:min(49dvh,calc(100dvh - var(--north) - var(--south) - 176px))}
+  #space .lensKeys button {min-width:36px}
+  #touchHint {display:none}
+  #spaceBrand {gap:6px;font-size:13px}
+  #spaceBrand i {width:14px}
+  #progressLine {font-size:12px}
+  #space #loadPrompt {font-size:12.5px}
+  #space #landing {gap:8px}
+  #space #arrivalTitle {font-size:32px}
+}
+@media (orientation:landscape) and (max-height:530px) and (max-width:560px) {
+  #space #studio,#touchHint {display:none}
+  #space .spaceHeader {grid-template-columns:1fr auto auto;align-items:center;column-gap:10px}
+  #cameraBank {gap:4px}
+  #cameraBank button {font-size:12px;min-width:35px}
+  #spaceBrand i,#spaceBrand {font-size:12px}
+  #space #driverButton b {font-size:12px}
+  #space .utility button {min-width:36px}
+  #space .utility {font-size:12px}
+  #space #arrivalTitle {font-size:28px}
+  #space[data-state=load] #loadPrompt {display:none}
+  #progressLine {width:46vw}
+  #space[data-state=load] #landing .strap {flex-shrink:0}
+  #space[data-state=error] #landing {flex-direction:column;align-items:flex-start;gap:10px}
+  #space[data-state=error] #loadPrompt {max-width:100%}
+}
+@media (orientation:landscape) and (max-height:530px) and (max-width:740px) and (min-width:526px){
+  .premieres .watch {min-height:44px}
+  .poster::before,.poster[data-film="highlights"]::before {background:linear-gradient(0deg,#020511e0,#04081280 24%,transparent 45%),linear-gradient(180deg,#070d1b82,transparent 31%)}
+}
+@media (prefers-reduced-motion:reduce) {
+  #space * {transition:none!important;animation:none!important}
+}
+#space .exitGroup{align-items:center}
+#space #recover{flex-wrap:wrap;gap:0 1.3em}
+#space #studio{font-size:1em;gap:.45em}
+#space #cameraBank button{justify-content:stretch;min-width:0}
+#space #cameraBank span{white-space:nowrap}
+#space[data-camera=lens] #driverButton small{color:var(--ice)}
+#space .utility #toFilm{margin-left:auto}
+#space #driverButton span{align-items:flex-start}
+#space #track{outline:none}
+#space #track:focus-visible{outline:2px solid #fff9}
+@media(min-width:811px) and (max-width:1130px){
+ #space .exitGroup{gap:.85em}
+ #space #driverButton{gap:.44em}
+ #space #driverButton b{font-size:1em}
+ #space #driverButton img{width:44px}
+ #space #driverButton small{font-size:.81em}
+ #space #studio{font-size:.92em}
+ #space #cameraBank button{width:7.66vw}
+}
+@media(max-width:810px) and (min-height:531px),(max-width:595px) and (orientation:portrait){
+ #space #cameraBank{gap:clamp(7px,2.54vw,15px)}
+ #space #cameraBank button{width:clamp(47px,15.66vw,105px);font-size:clamp(12px,3.55vw,15px)}
+ #space .edition{gap:.44em}
+ #space .edition i{width:1.52em}
+ #space #studio{font-size:.91em}
+ #space #recover{font-size:.93em}
+}
+@media (max-width:374px){
+ #space #driverButton img{width:11vw}
+ #space #studio{font-size:.83em}
+ #space #driverButton b{font-size:.93em}
+ #space #recover{font-size:.83em}
+}
+@media (orientation:landscape) and (max-height:530px){
+ #space #cameraBank{gap:1.7vw}
+ #space .exitGroup{gap:12px}
+ #space #driverButton img{height:28px;width:42px}
+ #space #studio span{display:none}
+ #space #studio{min-width:40px}
+ #space #studio svg{height:1.48em;width:1.48em}
+ #space #cameraBank button{width:auto;min-width:35px}
+ #space .edition i{width:12px}
+ #space .edition{gap:.46em;font-size:1em}
+ #space #toFilm{min-height:38px}
+}
+@media (orientation:landscape) and (max-height:530px) and (max-width:676px){
+ #space #driverButton img{display:none}
+ #space #cameraBank{gap:.95vw}
+ #space #cameraBank button{font-size:12.5px}
+ #space #studio{width:36px}
+}

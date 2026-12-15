@@ -1,0 +1,12 @@
+* text=auto
+*.csv text eol=lf
+*.npz binary
+*.webp binary
+*.avif binary
+*.png binary
+*.jpg binary
+*.woff2 binary
+web/assets/engine.js linguist-generated=true -diff
+web/assets/hls.min.js linguist-vendored=true -diff
+tools/media.json linguist-generated=true
+cameras/*.csv linguist-generated=true
