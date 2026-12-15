@@ -190,8 +190,8 @@
   #space .utility button {min-width:40px}
   #space #toFilm {font-size:13px}
   #space #time3d {font-size:12px;margin-inline:.42em}
-  #space .exitGroup {gap:4px}
-  #space #leave {border:0;margin-right:-9px}
+  #space .exitGroup {gap:14px}
+  #space #leave {border:0;margin-right:-9px;outline-offset:0}
   #cameraBank button {font-size:13px}
   #sceneChoice {font-size:18px}
   .lensKeys button {min-width:40px}

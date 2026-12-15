@@ -282,7 +282,7 @@ function pause3(){
   score.pause();
   if(started()){shutter();timeDisplay(true);wakeDeck();schedule()}
 }
-function play3(){
+function play3(autostart=false){
   if(!started())return;
   interrupt();
   if(tick3>=last3)seek3(first3);
@@ -291,7 +291,10 @@ function play3(){
   const promise=score.play();
   promise?.catch(e=>{
     if(!started()||e.name==='AbortError')return;
-    if(e.name==='NotAllowedError'){set($('touchHint'),'Press play to start the race');return}
+    if(e.name==='NotAllowedError'){
+      if(autostart)score.muted=video.muted;
+      shutter();wakeDeck();set($('touchHint'),'Press play to start the race');return;
+    }
     useFallback();
   });
   shutter();wakeDeck();schedule();
@@ -518,13 +521,14 @@ function haltFlight(){
   flight.classList.remove('exposed');
   if(flight.hasAttribute('src')){flight.removeAttribute('src');flight.load()}
 }
-function takeOff(onFlag,modeKey,t){
+function takeOff(onFlag,modeKey,t,ride){
   clearTimeout(fadeId);
   const shape=innerWidth>=innerHeight?'wide':'tall';
   coverShot=shape;
-  $('arrivalStill').src=reels.plates[shape];
   $('arrival').hidden=false;
   flight.classList.remove('exposed');
+  if(ride){$('arrivalStill').src='/share/fpv.jpg';return}
+  $('arrivalStill').src=reels.plates[shape];
   if(!onFlag||!alsoMotion()){
     const pair=[1254,1445,2645,3769,5369,5783].includes(t);
     if(onFlag)$('arrivalStill').src=reels.covers[shape].orbit;
@@ -568,12 +572,12 @@ export async function open3(args,delegate){
   mode=poses.includes(view)?view:'orbit';
   driver3=people.some(p=>p.car===car)?car:95;
   const tour=intro&&tick3===flag&&mode==='orbit'&&driver3===95;
-  set($('arrivalTitle'),tour?'Every angle.':moments3[scene3(tick3)][1]);
-  set($('loadPrompt'),tour?'Choose a camera. Drag to look around.':intended()+' · '+timecode(tick3));
+  set($('arrivalTitle'),args.ride?'Ride with McQueen':tour?'Every angle.':moments3[scene3(tick3)][1]);
+  set($('loadPrompt'),args.ride?'Drag to look around. Switch cars at any time.':tour?'Choose a camera. Drag to look around.':intended()+' · '+timecode(tick3));
   loadingStage(0,'Loading the race');
   describe();
-  document.title='Explore in 3D · Cars · The Last Lap';
-  takeOff(tour,mode,tick3);
+  document.title=args.ride?'McQueen’s POV · Cars · The Last Lap':'Explore in 3D · Cars · The Last Lap';
+  takeOff(tour,mode,tick3,args.ride);
   speed3=1;
   score.muted=video.muted;
   score.volume=video.volume;
@@ -637,6 +641,11 @@ export async function open3(args,delegate){
     fadeId=setTimeout(haltFlight,motion.matches?0:235);
     measure3.observe(stage3);
     schedule();wakeDeck();
+    // Only the short ride link requests muted playback. Exact shared frames stay paused.
+    if(args.ride&&!chosen&&!document.hidden&&alsoMotion()&&!$('roll3d').disabled){
+      score.muted=true;
+      play3(true);
+    }
   }catch(e){
     if(token===visit)failSpace(e);
     else {broken=!!world&&!world.valid;sleep3()}

@@ -125,7 +125,7 @@ class Screening(SimpleHTTPRequestHandler):
         if not path.is_relative_to(WEB):
             self.send_error(404)
             return None
-        if path == WEB or path == (WEB / "index.html"):
+        if path in (WEB, WEB / "index.html", WEB / "fpv"):
             page = (WEB / "index.html").read_bytes()
             if self.adaptive:
                 page = page.replace(b"<body data-progressive ", b"<body ")

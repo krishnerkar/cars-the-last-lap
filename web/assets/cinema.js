@@ -170,7 +170,7 @@
   }
   const space=$('#space'), enter=$('#enterSpace'), toSpace=$('#toSpace');
   const normal=e=>!e.defaultPrevented && e.button===0 && !e.altKey && !e.metaKey && !e.ctrlKey && !e.shiftKey;
-  const posterTitle=document.title;
+  const posterTitle=document.body.dataset.posterTitle||document.title;
   const inRace=f=>f>=768&&f<=5996;
   let forwarding=false, panel=null, currentPage='', ticket3=0, deck, cssPromise, angle, openedFrom;
   const highlights=[[1,19,161],[20,47,230],[48,93,740],[94,111,786],[112,147,1249],[148,171,1393],[172,263,1417],[264,284,2825],[285,311,2875],[312,334,2927],[335,364,2962],[365,447,3209],[448,471,3400],[472,498,3640],[499,553,3684],[554,586,3751],[587,615,3818],[616,642,3883],[643,666,4063],[667,754,4436],[755,784,4626],[785,807,4977],[808,821,5059],[822,899,5120],[900,942,5351],[943,994,5411],[995,1026,5516],[1027,1384,5664],[1385,1438,6022]];
@@ -244,7 +244,7 @@
     }
     document.title=posterTitle;
   }
-  function openPanel(node,page,query={}){
+  function openPanel(node,page,query={},path=null){
     const moving=!!panel;
     if(!moving){
       lastButton=document.activeElement;
@@ -255,9 +255,11 @@
       node.showModal();
     }
     currentPage=page;
-    const url=new URL('/',location.href);
-    url.hash=page;
-    for(const [key,value] of Object.entries(query))url.searchParams.set(key,value);
+    const url=new URL(path||'/',location.href);
+    if(!path){
+      url.hash=page;
+      for(const [key,value] of Object.entries(query))url.searchParams.set(key,value);
+    }
     try{
       const method=(moving||forwarding)?'replaceState':'pushState';
       history[method]({filmPanel:page,from:openedFrom},'',url.href);
@@ -294,7 +296,7 @@
     if(opts.cc)query.cc='1';
     if(opts.offset)Object.assign(query,opts.offset);
     space.dataset.state='load';
-    openPanel(space,'explore',query);
+    openPanel(space,'explore',query,opts.ride?'/fpv':null);
     const linked=++ticket3;
     space.classList.remove('ready');
     if(!deck)$('#preflight p').textContent='Opening the track…';
@@ -325,12 +327,18 @@
   }
   function readLocation(){
     if(!hasDialog)return;
-    const page=location.hash.slice(1);
+    // /fpv starts on the same hood camera as the short film. Preserve other shared views.
+    const ride=!location.hash && (location.pathname==='/fpv'||location.pathname==='/fpv/');
+    const page=ride?'explore':location.hash.slice(1);
     if(page!=='explore'&&page!=='credits'&&!Object.hasOwn(names,page))return;
     const q=new URLSearchParams(location.search);
     const f=Number(q.get('frame'));
     // A directly shared URL gets its own landing page underneath the dialog.
     if(!forwarding)try{history.replaceState(null,'','/')}catch{}
+    if(ride){
+      explore({f:1217,view:'fpv',car:95,ride:true});
+      return;
+    }
     if(page==='explore'){
       if(!Number.isInteger(f)||!inRace(f)){explore();return}
       const offset={};

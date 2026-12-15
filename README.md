@@ -8,6 +8,8 @@ A 4K fan film by [Krish Nerkar](https://x.com/krishnerkar), inspired by the open
 
 ## Take the camera
 
+[Ride with McQueen](https://cars.krish.sh/fpv) as he threads between two cars. Drag to look around or switch to Hicks or The King. The race starts muted. If you prefer reduced motion or your browser blocks autoplay, press **Play** to start.
+
 [Freeze the jump at 02:37](https://cars.krish.sh/?frame=3769&view=orbit&car=95#explore). Drag around McQueen until you can see the two cars underneath him. Switch to **FPV** to see how little of the crash is visible over the hood. Hit **Space** to ride out the landing.
 
 | [Orbit](https://cars.krish.sh/?frame=3769&view=orbit&car=95#explore) | [FPV](https://cars.krish.sh/?frame=3769&view=fpv&car=95#explore) | [Chase](https://cars.krish.sh/?frame=3769&view=chase&car=95#explore) |
