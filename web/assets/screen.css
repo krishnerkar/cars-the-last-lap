@@ -35,6 +35,8 @@ img{display:block;max-width:100%}
 .heading{display:flex;align-items:flex-start;justify-content:space-between}
 .identity{display:flex;align-items:center;gap:.37em;font-size:clamp(1.09rem,1.48vw,1.48rem);letter-spacing:-.035em;font-weight:590;line-height:1.3;margin-top:.08em;text-shadow:0 1px 10px #03040747}
 .identity svg{width:1.3em;height:1.22em}
+.original-tweet{font-size:clamp(.865rem,1.05vw,.94rem);min-height:44px;gap:.36em;letter-spacing:-.01em;text-shadow:0 1px 6px #080914de,0 0 20px #08091494}
+.original-tweet svg{width:.86em;height:.86em}
 h1{font-size:min(7.57vw,12.6svh);line-height:.924;letter-spacing:-.036em;font-weight:602;text-align:right;margin:-.077em .025em 0 0;font-feature-settings:"ss01"}
 h1 span{display:block;margin-top:.004em}
 .watch{display:flex;justify-content:space-between;align-items:center}
@@ -47,12 +49,12 @@ h1 span{display:block;margin-top:.004em}
 .extras,footer div{display:flex;align-items:center;gap:clamp(1.5rem,2.64vw,3rem)}
 .extras a,footer a{min-height:44px;gap:.39em;font-size:.96em}
 .extras svg,footer svg{width:.9em;height:.9em}
-.extras svg,.below svg,footer svg,.pickup svg{transition:transform .28s cubic-bezier(.22,.77,.27,.98)}
+.original-tweet svg,.extras svg,.below svg,footer svg,.pickup svg{transition:transform .28s cubic-bezier(.22,.77,.27,.98)}
 .extras,.watch,.heading,.strip,.match,.tools{-webkit-user-select:none;user-select:none}
 .feature:active .disc{transform:scale(.96)}
 @media (hover:hover) and (pointer:fine){
  .feature:hover .disc{transform:scale(1.08)}
- .extras a:hover svg,footer a:hover svg{transform:translate(2px,-2px)}
+ .original-tweet:hover svg,.extras a:hover svg,footer a:hover svg{transform:translate(2px,-2px)}
  .below:hover svg{transform:translateY(4px)}
  .pickup:hover svg{transform:translateX(2px)}
  .strip button:not([aria-pressed=true]):hover img{opacity:.95}
